@@ -4,22 +4,11 @@ int main(){
 
     //input
     printf("Hello, welcome to the smart parking system!\n");
-    int hour_in,hour_out,minute_in,minute_out,vehicle_type,product_sales,member;
+    int hour_in,hour_out,minute_in,minute_out,product_sales,member,vehicle_type;
 
-    printf("Enter the hour of entry (0-23): ");
-    scanf("%d",&hour_in);
-    printf("Enter the minute of entry (0-59): ");
-    scanf("%d",&minute_in);
-    printf("Enter the hour of exit (0-23): ");
-    scanf("%d",&hour_out);
-    printf("Enter the minute of exit (0-59): ");
-    scanf("%d",&minute_out);
-    printf("Enter the vehicle type (0-1): ");
-    scanf("%d",&vehicle_type);
-    printf("Enter the member status (0-1): ");
-    scanf("%d",&member);
-    printf("Enter the product sales (0-100000) Bath: ");
-    scanf("%d",&product_sales);
+    printf("Enter the hour of entry (0-23),\nminute of entry (0-59),\nhour of exit (0-23),\nminute of exit (0-59),\nvehicle type (0-1),\nmember status (0-1),\nproduct sales (0-100000) Bath: ");
+    scanf("%d%d%d%d%d%d%d",&hour_in,&minute_in,&hour_out,&minute_out,&vehicle_type,&member,&product_sales);
+    
 
     //Checking the validity of the input
     if(hour_in < 0 || hour_in > 23){
@@ -59,11 +48,14 @@ int main(){
 
     }
 
-    if(vehicle_type == 0){
-        printf("You have a car, the parking fee is $5 per hour.\n");
-    } else {
-        printf("You have a motorcycle, the parking fee is $2 per hour.\n");
-
+    if(hour_out < hour_in){
+        printf("Invalid input! Exit time cannot be earlier than entry time.\n");
+        return 1;
+    } else if(hour_out == hour_in && minute_out < minute_in){
+        printf("Invalid input! Exit time cannot be earlier than entry time.\n");
+        return 1;
     }
+
+
     return 0;
 }
